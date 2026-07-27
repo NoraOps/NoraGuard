@@ -1,0 +1,56 @@
+{
+  "name": "noraguard",
+  "displayName": "NoraGuard",
+  "description": "完全オフラインのお守り：ルールベースで IP / 秘密情報の直書きをチェックします。",
+  "version": "0.1.0",
+  "publisher": "softrail",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.88.0"
+  },
+  "categories": ["Linters", "Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "noraguard.checkWorkspace",
+        "title": "NoraGuard: ワークスペースをチェック"
+      },
+      {
+        "command": "noraguard.openSettings",
+        "title": "NoraGuard: 設定を開く"
+      }
+    ],
+    "configuration": {
+      "title": "NoraGuard",
+      "properties": {
+        "noraguard.enableIpLiteral": {
+          "type": "boolean",
+          "default": true,
+          "description": "IP アドレス直書きチェック（sec.ip_literal）。デフォルトで有効。"
+        },
+        "noraguard.enableSecretRules": {
+          "type": "boolean",
+          "default": false,
+          "description": "パスワード・API キー・トークン等の秘密系ルールを有効にする（デフォルトはオフ）。"
+        },
+        "noraguard.includeInactiveRegions": {
+          "type": "boolean",
+          "default": false,
+          "description": "true のときコメント・docstring 内も走査する（デフォルトは除外。代入リテラルは常に対象）。"
+        },
+        "noraguard.maxFiles": {
+          "type": "number",
+          "default": 500,
+          "minimum": 10,
+          "maximum": 5000,
+          "description": "1 回のチェックで読む最大ファイル数。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}
