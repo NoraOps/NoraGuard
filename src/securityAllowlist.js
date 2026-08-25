@@ -1,5 +1,7 @@
 /** sec.ip_literal 用 IP allowlist と検出判定 */
 
+const { isTemporarilyAllowed } = require("./sessionAllowlist");
+
 const DEFAULT_SECURITY_IP_ALLOWLIST = ["127.0.0.1", "0.0.0.0", "::1", "8.8.8.8"];
 const DEFAULT_SECURITY_IPV6_ALLOWLIST = ["::1"];
 
@@ -8,25 +10,31 @@ function mergeAllowlistEntries(serverList, defaults) {
   const seen = new Set();
   for (const ip of [...(serverList || []), ...defaults]) {
     const key = String(ip).toLowerCase();
-    if (seen.has(key)) continue;
+    if (!key || seen.has(key)) continue;
     seen.add(key);
-    out.push(String(ip));
+    out.push(String(ip).trim());
   }
   return out;
 }
 
-function getSecurityAllowlist(securityBundle) {
+/**
+ * @param {object} securityBundle
+ * @param {{ userIpAllowlist?: string[] }} [options]
+ */
+function getSecurityAllowlist(securityBundle, options = {}) {
   const server = securityBundle?.allowlist || {};
+  const user = Array.isArray(options.userIpAllowlist) ? options.userIpAllowlist : [];
   return {
-    ips: mergeAllowlistEntries(server.ips, DEFAULT_SECURITY_IP_ALLOWLIST),
+    ips: mergeAllowlistEntries([...user, ...(server.ips || [])], DEFAULT_SECURITY_IP_ALLOWLIST),
     ipv6: mergeAllowlistEntries(server.ipv6, DEFAULT_SECURITY_IPV6_ALLOWLIST),
   };
 }
 
 function isAllowlistedIp(ip, allow) {
   const normalized = String(ip).toLowerCase();
-  if (allow.ips?.includes(ip) || allow.ips?.includes(normalized)) return true;
-  if (allow.ipv6?.includes(ip) || allow.ipv6?.includes(normalized)) return true;
+  if (allow.ips?.some((x) => String(x).toLowerCase() === normalized)) return true;
+  if (allow.ipv6?.some((x) => String(x).toLowerCase() === normalized)) return true;
+  if (isTemporarilyAllowed(ip)) return true;
   return false;
 }
 
@@ -78,7 +86,7 @@ function isPrivateOrSpecialIpv6(ip) {
 /**
  * sec.ip_literal で警告するか。
  * - NG: 公衆 IP、172.*、168系（192.168.* / 168.*）
- * - OK: allowlist、10.*、ループバック等
+ * - OK: allowlist、一時許可、10.*、ループバック等
  */
 function shouldFlagGlobalIpLiteral(ip, allow) {
   if (isAllowlistedIp(ip, allow)) return false;

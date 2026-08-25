@@ -1,8 +1,8 @@
 {
   "name": "noraguard",
   "displayName": "NoraGuard",
-  "description": "完全オフラインのお守り：ルールベースで IP / 秘密情報の直書きをチェックします。",
-  "version": "0.1.0",
+  "description": "完全オフラインのお守り：実行直前に割り込み、IP / 秘密情報の直書きと外向き接点をチェックします。",
+  "version": "0.2.0",
   "publisher": "softrail",
   "license": "MIT",
   "engines": {
@@ -20,6 +20,26 @@
       {
         "command": "noraguard.openSettings",
         "title": "NoraGuard: 設定を開く"
+      },
+      {
+        "command": "noraguard.openDocs",
+        "title": "NoraGuard: ドキュメントを開く"
+      },
+      {
+        "command": "noraguard.showOutboundMap",
+        "title": "NoraGuard: 外向き接点マップを開く"
+      },
+      {
+        "command": "noraguard.allowIpTemporarily",
+        "title": "NoraGuard: IP を一時許可（今回の起動のみ）"
+      },
+      {
+        "command": "noraguard.clearTemporaryAllowlist",
+        "title": "NoraGuard: 一時許可リストをクリア"
+      },
+      {
+        "command": "noraguard.showTemporaryAllowlist",
+        "title": "NoraGuard: 一時許可リストを表示"
       }
     ],
     "configuration": {
@@ -46,6 +66,27 @@
           "minimum": 10,
           "maximum": 5000,
           "description": "1 回のチェックで読む最大ファイル数。"
+        },
+        "noraguard.ipAllowlist": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "永続ホワイトリスト IP（ユーザー設定）。同梱 allowlist に追加されます。"
+        },
+        "noraguard.gateDebugStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "F5 / デバッグ開始 / Run 実行の直前に割り込みチェックする。"
+        },
+        "noraguard.blockOnError": {
+          "type": "boolean",
+          "default": true,
+          "description": "チェックで error があるとき実行をブロックする（警告のみなら続行）。"
+        },
+        "noraguard.scanOutboundMap": {
+          "type": "boolean",
+          "default": true,
+          "description": "外向き接点マップの収集を有効にする。"
         }
       }
     }

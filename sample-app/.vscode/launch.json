@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Bad: remote IP（ブロック想定）",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/bad_remote.py",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Ok: local only（通過想定）",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/ok_local.py",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Outbound demo",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/outbound_demo.py",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

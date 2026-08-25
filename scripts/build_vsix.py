@@ -8,7 +8,7 @@ import zipfile
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-SKIP_NAMES = {".git", "node_modules", "dist", ".vscode", "__pycache__", ".DS_Store"}
+SKIP_NAMES = {".git", "node_modules", "dist", ".vscode", "__pycache__", ".DS_Store", "sample-app", "test", "agent-transcripts"}
 SKIP_SUFFIXES = {".vsix"}
 
 

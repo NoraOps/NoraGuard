@@ -10,7 +10,7 @@
       "severity": "error",
       "message": "IP の直書きは禁止です（公衆 IP・172.*・168系）。ホスト名や環境変数を使ってください。",
       "globs": ["**/*.py", "**/*.js", "**/*.ts", "**/*.tsx", "**/*.json", "**/*.yaml", "**/*.yml", "**/*.env", "**/*.toml", "**/*.md"],
-      "excludeGlobs": ["**/tests/**", "**/*.example.*", "**/README*", "**/node_modules/**", "**/.venv/**"]
+      "excludeGlobs": ["**/tests/**", "**/*.example.*", "**/README*", "**/node_modules/**", "**/.venv/**", "**/sample-app/**", "**/resources/docs/**"]
     },
     {
       "id": "sec.password_assignment",
@@ -41,6 +41,16 @@
       "pattern": "(?i)(?:access_token|refresh_token|bearer)\\s*[=:]\\s*['\"][^'\"\\s]{8,}['\"]|Bearer\\s+[A-Za-z0-9._-]{20,}",
       "globs": ["**/*.py", "**/*.js", "**/*.ts", "**/*.env", "**/*.yaml", "**/*.yml", "**/*.json"],
       "excludeGlobs": ["**/tests/**", "**/*.example.*", "**/node_modules/**", "**/.venv/**"]
+    },
+    {
+      "id": "sec.github_pat",
+      "kind": "regex",
+      "group": "secret",
+      "severity": "warn",
+      "message": "GitHub PAT / fine-grained token らしき文字列です。",
+      "pattern": "\\b(?:ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|ghu_[A-Za-z0-9]{20,}|ghs_[A-Za-z0-9]{20,}|ghr_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\\b",
+      "globs": ["**/*"],
+      "excludeGlobs": ["**/node_modules/**", "**/.venv/**", "**/dist/**", "**/resources/docs/**", "**/sample-app/**"]
     },
     {
       "id": "sec.account_literal",
@@ -80,7 +90,7 @@
       "message": "Gitea PAT らしき文字列です。",
       "pattern": "gitea_pat_[A-Za-z0-9]{20,}",
       "globs": ["**/*"],
-      "excludeGlobs": ["**/node_modules/**", "**/.venv/**", "**/dist/**"]
+      "excludeGlobs": ["**/node_modules/**", "**/.venv/**", "**/dist/**", "**/resources/docs/**", "**/sample-app/**"]
     }
   ],
   "allowlist": {
